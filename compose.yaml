@@ -1,0 +1,14 @@
+services:
+  pulsewatch:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      PULSEWATCH_HOST: 0.0.0.0
+      PULSEWATCH_PORT: 8080
+      PULSEWATCH_DB_PATH: /data/pulsewatch.db
+    volumes:
+      - pulsewatch-data:/data
+
+volumes:
+  pulsewatch-data:
